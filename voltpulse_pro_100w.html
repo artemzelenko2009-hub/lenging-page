@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="uk" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoltPulse Pro 100W — Універсальний GaN-зарядний пристрій</title>
+    <!-- Підключення Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Підключення шрифту Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            900: '#0f172a',
+                        },
+                        electric: {
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                        },
+                        accent: {
+                            500: '#f97316',
+                            600: '#ea580c',
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 4s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-blue-600 selection:text-white">
+
+    <!-- ===================================================================== -->
+    <!-- 1. ШАПКА САЙТУ (Лого і контакти)                                      -->
+    <!-- ===================================================================== -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Логотип бренду -->
+                <a href="#" class="flex items-center gap-2.5 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-cyan-500 flex items-center justify-center text-white shadow-md shadow-blue-500/25 group-hover:scale-105 transition-transform">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="text-xl font-extrabold tracking-tight text-slate-900">Volt<span class="text-blue-600">Pulse</span></span>
+                        <span class="hidden sm:block text-[11px] font-medium text-slate-500 leading-none">GaN Tech Ukraine</span>
+                    </div>
+                </a>
+
+                <!-- Навігаційні посилання (Десктоп) -->
+                <nav class="hidden lg:flex items-center gap-8 text-sm font-semibold text-slate-600">
+                    <a href="#trust" class="hover:text-blue-600 transition-colors">Переваги та сертифікати</a>
+                    <a href="#simulator" class="hover:text-blue-600 transition-colors">Тест швидкості</a>
+                    <a href="#results" class="hover:text-blue-600 transition-colors">Використання</a>
+                    <a href="#reviews" class="hover:text-blue-600 transition-colors">Відгуки (4.9 ★)</a>
+                    <a href="#reviews" class="hover:text-blue-600 transition-colors">Робота зроблена ШІ</a>
+                </nav>
+
+                <!-- Контакти та кнопка зворотного дзвінка -->
+                <div class="flex items-center gap-3 sm:gap-5">
+                    <div class="text-right">
+                        <a href="tel:+380635036494" class="block text-sm sm:text-base font-bold text-slate-900 hover:text-blue-600 transition-colors">
+                            +38 (063) 503-64-94
+                        </a>
+                        <span class="hidden sm:flex items-center justify-end gap-1.5 text-xs text-emerald-600 font-medium">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+                            Пн-Нд: 09:00 – 21:00
+                        </span>
+                    </div>
+                    <button onclick="openModal('callback')" class="px-3.5 py-2.5 sm:px-4 sm:py-2.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 font-semibold text-xs sm:text-sm border border-blue-200 transition-all active:scale-95 flex items-center gap-1.5">
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                        </svg>
+                        <span class="hidden md:inline">Передзвоніть мені</span>
+                        <span class="md:hidden">Дзвінок</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- 2. ПЕРШИЙ ЕКРАН (Hero-блок: Дескрипт, Візуал, Заклик, Кнопка)         -->
+    <!-- ===================================================================== -->
+    <section class="relative overflow-hidden bg-gradient-to-b from-slate-900 via-slate-900 to-blue-950 text-white pt-10 pb-16 sm:pt-16 sm:pb-24">
+        <!-- Декоративне світіння фону -->
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-blue-600/20 blur-[120px] rounded-full pointer-events-none"></div>
+        <div class="absolute bottom-0 right-0 w-[400px] h-[400px] bg-cyan-500/15 blur-[100px] rounded-full pointer-events-none"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+                
+                <!-- Ліва колонка: Дескрипт + Заклик + Кнопка замовлення -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <!-- Бейдж новинки -->
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-500/15 border border-blue-400/30 text-cyan-300 text-xs sm:text-sm font-semibold">
+                        <span class="px-2 py-0.5 rounded-full bg-orange-500 text-white text-[11px] font-bold uppercase tracking-wider">Хіт 2026</span>
+                        <span>Технологія GaN III нового покоління • 4 порти</span>
+                    </div>
+
+                    <!-- ДЕСКРИПТ: максимально точний лаконічний заголовок про товар -->
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-[1.15]">
+                        Універсальний <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-400">GaN-зарядний пристрій 100W</span> для ноутбука, смартфона та планшета одночасно
+                    </h1>
+
+                    <!-- ЗАКЛИК: спонукаюча до дії фраза -->
+                    <div class="p-4 sm:p-5 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm max-w-2xl mx-auto lg:mx-0">
+                        <p class="text-base sm:text-lg text-slate-200 font-medium leading-relaxed">
+                            ⚡ <strong class="text-white">Заряджай усі пристрої на повній швидкості без перегріву</strong> — замовляй сьогодні зі <span class="text-orange-400 font-extrabold underline decoration-orange-400/60 underline-offset-4">знижкою 25%</span> та отримай кабель 100W у подарунок!
+                        </p>
+                    </div>
+
+                    <!-- Ціна та КНОПКА ЗАМОВЛЕННЯ -->
+                    <div class="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-5">
+                        <!-- Велика та яскрава кнопка покупки -->
+                        <button onclick="openModal('order')" class="w-full sm:w-auto group relative inline-flex items-center justify-center gap-3 px-8 py-4 sm:py-5 rounded-2xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-extrabold text-lg sm:text-xl shadow-xl shadow-orange-500/30 hover:shadow-orange-500/50 transition-all duration-200 hover:-translate-y-0.5 active:scale-95">
+                            <!-- Іконка кошика як на схемі -->
+                            <svg class="w-6 h-6 transition-transform group-hover:scale-110" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                            </svg>
+                            <span>Замовити зі знижкою</span>
+                        </button>
+
+                        <!-- Блок ціни -->
+                        <div class="flex items-center sm:items-start flex-row sm:flex-col gap-3 sm:gap-0">
+                            <span class="text-slate-400 line-through text-base sm:text-lg font-medium">1 999 грн</span>
+                            <div class="flex items-baseline gap-1.5">
+                                <span class="text-3xl sm:text-4xl font-black text-white">1 499</span>
+                                <span class="text-lg font-bold text-cyan-400">грн</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Мікро-вигоди під кнопкою -->
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-xs sm:text-sm text-slate-300 pt-1">
+                        <span class="flex items-center gap-1.5">
+                            <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                            Оплата при отриманні
+                        </span>
+                        <span class="flex items-center gap-1.5">
+                            <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                            Відправка сьогодні Новою Поштою
+                        </span>
+                        <span class="flex items-center gap-1.5">
+                            <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                            Залишилось 14 шт. по акції
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Права колонка: ПРИВАБЛИВЕ ЗОБРАЖЕННЯ (Інтерактивна SVG-візуалізація VoltPulse Pro 100W) -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-full max-w-md animate-float">
+                        <!-- Світіння навколо пристрою -->
+                        <div class="absolute inset-4 bg-gradient-to-tr from-blue-600/40 to-cyan-400/40 rounded-3xl blur-2xl"></div>
+                        
+                        <!-- Картка-візуал пристрою -->
+                        <div class="relative rounded-3xl bg-gradient-to-b from-slate-800/90 to-slate-900/95 border border-slate-700/80 p-6 sm:p-8 shadow-2xl">
+                            <!-- Верхній індикатор потужності в реальному часі -->
+                            <div class="flex items-center justify-between mb-6 pb-4 border-b border-slate-700/60">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse"></span>
+                                    <span class="text-xs font-bold uppercase tracking-wider text-cyan-300">Active GaN III Core</span>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs font-bold border border-emerald-500/30">
+                                    Температура: 36.4°C
+                                </span>
+                            </div>
+
+                            <!-- Деталізована SVG-ілюстрація зарядного пристрою з підключеними гаджетами -->
+                            <svg viewBox="0 0 360 280" class="w-full h-auto drop-shadow-2xl" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="bodyGrad" x1="80" y1="30" x2="260" y2="210" gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="#334155"/>
+                                        <stop offset="50%" stop-color="#1e293b"/>
+                                        <stop offset="100%" stop-color="#0f172a"/>
+                                    </linearGradient>
+                                    <linearGradient id="frontFace" x1="185" y1="45" x2="255" y2="195" gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="#0f172a"/>
+                                        <stop offset="100%" stop-color="#1e293b"/>
+                                    </linearGradient>
+                                    <linearGradient id="neonLine" x1="0" y1="0" x2="1" y2="0">
+                                        <stop offset="0%" stop-color="#38bdf8"/>
+                                        <stop offset="100%" stop-color="#3b82f6"/>
+                                    </linearGradient>
+                                </defs>
+
+                                <!-- Євровилка зліва -->
+                                <rect x="32" y="88" width="48" height="12" rx="6" fill="#94a3b8"/>
+                                <rect x="26" y="88" width="14" height="12" rx="6" fill="#cbd5e1"/>
+                                <rect x="32" y="138" width="48" height="12" rx="6" fill="#94a3b8"/>
+                                <rect x="26" y="138" width="14" height="12" rx="6" fill="#cbd5e1"/>
+                                <!-- Основа вилки -->
+                                <rect x="74" y="68" width="18" height="102" rx="6" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+
+                                <!-- Основний корпус зарядного пристрою (3D перспектива) -->
+                                <rect x="88" y="36" width="168" height="166" rx="24" fill="url(#bodyGrad)" stroke="#475569" stroke-width="2"/>
+                                
+                                <!-- Неонова смужка-індикатор -->
+                                <rect x="104" y="54" width="64" height="4" rx="2" fill="url(#neonLine)"/>
+                                <text x="104" y="76" fill="#f8fafc" font-family="Inter, sans-serif" font-weight="800" font-size="15">VoltPulse</text>
+                                <text x="104" y="94" fill="#38bdf8" font-family="Inter, sans-serif" font-weight="700" font-size="11">GaN PRO 100W</text>
+
+                                <!-- Цифровий дисплей потужності на корпусі -->
+                                <rect x="104" y="115" width="66" height="44" rx="10" fill="#020617" stroke="#334155" stroke-width="1.5"/>
+                                <text x="137" y="138" text-anchor="middle" fill="#38bdf8" font-family="Inter, sans-serif" font-weight="900" font-size="16">100W</text>
+                                <text x="137" y="151" text-anchor="middle" fill="#34d399" font-family="Inter, sans-serif" font-weight="600" font-size="8">PD 3.1 FAST</text>
+
+                                <!-- Передня панель з 4 портами -->
+                                <rect x="186" y="46" width="60" height="146" rx="16" fill="url(#frontFace)" stroke="#38bdf8" stroke-opacity="0.4" stroke-width="1.5"/>
+                                
+                                <!-- Порт 1: USB-C1 (65W) -->
+                                <rect x="204" y="62" width="24" height="10" rx="5" fill="#020617" stroke="#38bdf8" stroke-width="1.5"/>
+                                <text x="216" y="82" text-anchor="middle" fill="#94a3b8" font-family="Inter, sans-serif" font-size="7" font-weight="700">C1 • 65W</text>
+
+                                <!-- Порт 2: USB-C2 (20W) -->
+                                <rect x="204" y="94" width="24" height="10" rx="5" fill="#020617" stroke="#38bdf8" stroke-width="1.5"/>
+                                <text x="216" y="114" text-anchor="middle" fill="#94a3b8" font-family="Inter, sans-serif" font-size="7" font-weight="700">C2 • 20W</text>
+
+                                <!-- Порт 3: USB-C3 -->
+                                <rect x="204" y="126" width="24" height="10" rx="5" fill="#020617" stroke="#64748b" stroke-width="1.5"/>
+                                <text x="216" y="146" text-anchor="middle" fill="#94a3b8" font-family="Inter, sans-serif" font-size="7" font-weight="700">C3 • PD</text>
+
+                                <!-- Порт 4: USB-A (QC 3.0) -->
+                                <rect x="201" y="158" width="30" height="12" rx="3" fill="#020617" stroke="#f97316" stroke-width="1.5"/>
+                                <text x="216" y="180" text-anchor="middle" fill="#fdba74" font-family="Inter, sans-serif" font-size="7" font-weight="700">USB-A 18W</text>
+
+                                <!-- Кабелі та підключені пристрої справа -->
+                                <path d="M228 67 C265 67, 270 45, 295 45" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="4 3"/>
+                                <path d="M228 99 C265 99, 270 115, 295 115" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="4 3"/>
+                                <path d="M231 164 C265 164, 270 185, 295 185" stroke="#f97316" stroke-width="2.5" stroke-dasharray="4 3"/>
+
+                                <!-- Бейдж 1: Ноутбук -->
+                                <rect x="295" y="26" width="58" height="38" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+                                <text x="324" y="44" text-anchor="middle" fill="#fff" font-family="Inter, sans-serif" font-size="9" font-weight="700">💻 MacBook</text>
+                                <text x="324" y="56" text-anchor="middle" fill="#38bdf8" font-family="Inter, sans-serif" font-size="9" font-weight="800">65W ⚡</text>
+
+                                <!-- Бейдж 2: Смартфон -->
+                                <rect x="295" y="96" width="58" height="38" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+                                <text x="324" y="114" text-anchor="middle" fill="#fff" font-family="Inter, sans-serif" font-size="9" font-weight="700">📱 iPhone</text>
+                                <text x="324" y="126" text-anchor="middle" fill="#34d399" font-family="Inter, sans-serif" font-size="9" font-weight="800">20W ⚡</text>
+
+                                <!-- Бейдж 3: Навушники/Годинник -->
+                                <rect x="295" y="166" width="58" height="38" rx="10" fill="#1e293b" stroke="#f97316" stroke-width="1.5"/>
+                                <text x="324" y="184" text-anchor="middle" fill="#fff" font-family="Inter, sans-serif" font-size="9" font-weight="700">🎧 AirPods</text>
+                                <text x="324" y="196" text-anchor="middle" fill="#fdba74" font-family="Inter, sans-serif" font-size="9" font-weight="800">15W ⚡</text>
+
+                                <!-- Нижня підпис-плашка -->
+                                <rect x="30" y="226" width="300" height="38" rx="12" fill="#0f172a" stroke="#334155"/>
+                                <text x="180" y="249" text-anchor="middle" fill="#e2e8f0" font-family="Inter, sans-serif" font-size="11" font-weight="600">
+                                    Інтелектуальний розподіл потужності PowerSplit 3.0
+                                </text>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 3. ТРИГЕРИ ДОВІРИ (Переконлива статистика, сертифікати, документи)    -->
+    <!-- ===================================================================== -->
+    <section id="trust" class="py-16 sm:py-20 bg-white border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Заголовок секції -->
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-blue-600 font-bold text-sm uppercase tracking-wider">Надійність підтверджена фактами</span>
+                <h2 class="mt-2 text-2xl sm:text-4xl font-black text-slate-900">Чому понад 15 000 українців обрали VoltPulse Pro</h2>
+                <p class="mt-3 text-slate-600 text-base sm:text-lg">Кожен адаптер проходить 8-рівневе тестування під максимальним навантаженням перед відправкою клієнту.</p>
+            </div>
+
+            <!-- Переконлива статистика (4 картки) -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-14">
+                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 text-center hover:border-blue-300 transition-colors">
+                    <div class="text-3xl sm:text-4xl font-black text-blue-600">15 400+</div>
+                    <div class="mt-1.5 text-sm sm:text-base font-bold text-slate-900">Задоволених клієнтів</div>
+                    <p class="mt-1 text-xs text-slate-500">99.2% позитивних відгуків по Україні</p>
+                </div>
+                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 text-center hover:border-blue-300 transition-colors">
+                    <div class="text-3xl sm:text-4xl font-black text-blue-600">30 хв</div>
+                    <div class="mt-1.5 text-sm sm:text-base font-bold text-slate-900">До 65% заряду</div>
+                    <p class="mt-1 text-xs text-slate-500">Для MacBook Air або iPhone 16 Pro</p>
+                </div>
+                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 text-center hover:border-blue-300 transition-colors">
+                    <div class="text-3xl sm:text-4xl font-black text-blue-600">24 міс.</div>
+                    <div class="mt-1.5 text-sm sm:text-base font-bold text-slate-900">Офіційна гарантія</div>
+                    <p class="mt-1 text-xs text-slate-500">Миттєва заміна на новий пристрій</p>
+                </div>
+                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 text-center hover:border-blue-300 transition-colors">
+                    <div class="text-3xl sm:text-4xl font-black text-blue-600">-45%</div>
+                    <div class="mt-1.5 text-sm sm:text-base font-bold text-slate-900">Менший розмір</div>
+                    <p class="mt-1 text-xs text-slate-500">Ніж стандартний блок живлення 96W</p>
+                </div>
+            </div>
+
+            <!-- Сертифікати та документи безпеки -->
+            <div class="rounded-3xl bg-gradient-to-r from-blue-50 via-slate-50 to-cyan-50 border border-blue-100 p-6 sm:p-10">
+                <div class="flex flex-col lg:flex-row items-center justify-between gap-8">
+                    <div class="max-w-xl text-center lg:text-left">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold mb-3">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                            Сертифіковано в ЄС та Україні
+                        </div>
+                        <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900">Абсолютна безпека для батареї вашої техніки</h3>
+                        <p class="mt-2 text-sm sm:text-base text-slate-600">
+                            Вбудований чип <strong>GaNProtect™</strong> автоматично визначає протокол швидкої зарядки (PD 3.1, QC 4+, PPS, SuperCharge) та захищає від стрибків напруги в мережі.
+                        </p>
+                    </div>
+
+                    <!-- Картки сертифікатів (клікабельні для перегляду документа) -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 w-full lg:w-auto">
+                        <button onclick="openCertificate('CE — Європейський стандарт безпеки', 'Сертифікат відповідності директивам Європейського Союзу 2014/35/EU (низьковольтне обладнання) та 2014/30/EU (електромагнітна сумісність). Підтверджує безпеку експлуатації у побутових електромережах 110–240V.')" class="group p-4 rounded-2xl bg-white border border-slate-200 hover:border-blue-500 shadow-sm hover:shadow-md transition-all text-center">
+                            <div class="w-12 h-12 mx-auto rounded-xl bg-blue-50 text-blue-700 font-black text-lg flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white transition-colors">CE</div>
+                            <div class="mt-2 text-xs font-bold text-slate-800">Євростандарт</div>
+                            <div class="mt-1 text-[11px] text-blue-600 font-medium underline">Переглянути</div>
+                        </button>
+
+                        <button onclick="openCertificate('FCC — Електромагнітна чистота', 'Сертифікат Федеральної комісії зв’язку підтверджує відсутність радіочастотних перешкод: під час заряджання сенсорний екран смартфона та тачпад ноутбука працюють без жодних збоїв.')" class="group p-4 rounded-2xl bg-white border border-slate-200 hover:border-blue-500 shadow-sm hover:shadow-md transition-all text-center">
+                            <div class="w-12 h-12 mx-auto rounded-xl bg-blue-50 text-blue-700 font-black text-lg flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white transition-colors">FCC</div>
+                            <div class="mt-2 text-xs font-bold text-slate-800">Без перешкод</div>
+                            <div class="mt-1 text-[11px] text-blue-600 font-medium underline">Переглянути</div>
+                        </button>
+
+                        <button onclick="openCertificate('RoHS — Екологічні матеріали', 'Корпус виготовлено з вогнестійкого полікарбонату класу UL94-V0 без вмісту свинцю, ртуті та токсичних домішок. Витримує нагрів до 750°C без займання.')" class="group p-4 rounded-2xl bg-white border border-slate-200 hover:border-blue-500 shadow-sm hover:shadow-md transition-all text-center">
+                            <div class="w-12 h-12 mx-auto rounded-xl bg-emerald-50 text-emerald-700 font-black text-base flex items-center justify-center group-hover:bg-emerald-600 group-hover:text-white transition-colors">RoHS</div>
+                            <div class="mt-2 text-xs font-bold text-slate-800">Вогнестійкий</div>
+                            <div class="mt-1 text-[11px] text-blue-600 font-medium underline">Переглянути</div>
+                        </button>
+
+                        <button onclick="openCertificate('Гарантійний талон на 24 місяці', 'Кожен замовлений пристрій комплектується офіційним гарантійним талоном з мокрою печаткою та фіскальним чеком. Обмін або повернення протягом 14 днів без зайвих питань.')" class="group p-4 rounded-2xl bg-white border border-slate-200 hover:border-blue-500 shadow-sm hover:shadow-md transition-all text-center">
+                            <div class="w-12 h-12 mx-auto rounded-xl bg-amber-50 text-amber-700 font-black text-sm flex items-center justify-center group-hover:bg-amber-500 group-hover:text-white transition-colors">2 РОКИ</div>
+                            <div class="mt-2 text-xs font-bold text-slate-800">Гарантія</div>
+                            <div class="mt-1 text-[11px] text-blue-600 font-medium underline">Переглянути</div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4. НАГЛЯДНІ РЕЗУЛЬТАТИ: Симулятор + Життєві сценарії + Відгуки        -->
+    <!-- ===================================================================== -->
+    <section id="simulator" class="py-16 sm:py-20 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Інтерактивний симулятор швидкості заряджання -->
+            <div class="rounded-3xl bg-white border border-slate-200 shadow-xl shadow-slate-200/50 p-6 sm:p-10 mb-16">
+                <div class="text-center max-w-2xl mx-auto mb-8">
+                    <span class="px-3 py-1 rounded-full bg-blue-100 text-blue-700 text-xs font-bold uppercase">Інтерактивне порівняння</span>
+                    <h2 class="mt-2 text-2xl sm:text-3xl font-black text-slate-900">Перевірте, скільки часу ви заощадите</h2>
+                    <p class="mt-2 text-slate-600 text-sm sm:text-base">Оберіть ваш гаджет, щоб побачити реальну різницю за 30 хвилин заряджання:</p>
+                </div>
+
+                <!-- Кнопки вибору пристрою -->
+                <div class="flex flex-wrap justify-center gap-3 mb-8">
+                    <button onclick="selectDevice('laptop')" id="btn-laptop" class="device-btn px-5 py-3 rounded-xl font-bold text-sm transition-all bg-blue-600 text-white shadow-md shadow-blue-600/25">
+                        💻 Ноутбук (MacBook / Windows)
+                    </button>
+                    <button onclick="selectDevice('phone')" id="btn-phone" class="device-btn px-5 py-3 rounded-xl font-bold text-sm transition-all bg-slate-100 text-slate-700 hover:bg-slate-200">
+                        📱 Смартфон (iPhone / Samsung / Xiaomi)
+                    </button>
+                    <button onclick="selectDevice('combo')" id="btn-combo" class="device-btn px-5 py-3 rounded-xl font-bold text-sm transition-all bg-slate-100 text-slate-700 hover:bg-slate-200">
+                        ⚡ Все разом (Ноутбук + Смартфон + Навушники)
+                    </button>
+                </div>
+
+                <!-- Візуальне порівняння прогресу -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center bg-slate-50 rounded-2xl p-6 border border-slate-200/80">
+                    <!-- VoltPulse Pro 100W -->
+                    <div class="p-5 rounded-2xl bg-white border-2 border-blue-500 shadow-sm">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-extrabold text-slate-900 flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span>
+                                VoltPulse Pro 100W GaN
+                            </span>
+                            <span id="vp-percent" class="text-2xl font-black text-blue-600">68%</span>
+                        </div>
+                        <div class="w-full h-4 bg-slate-100 rounded-full overflow-hidden">
+                            <div id="vp-bar" class="h-full bg-gradient-to-r from-blue-600 to-cyan-400 rounded-full transition-all duration-700" style="width: 68%"></div>
+                        </div>
+                        <p id="vp-desc" class="mt-3 text-xs sm:text-sm text-slate-600 font-medium">
+                            Повна потужність 100W PD: 68% заряду батареї всього за 30 хвилин без нагріву корпусу.
+                        </p>
+                    </div>
+
+                    <!-- Звичайний адаптер -->
+                    <div class="p-5 rounded-2xl bg-white border border-slate-200">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="font-bold text-slate-500">Звичайний адаптер 20W</span>
+                            <span id="std-percent" class="text-2xl font-black text-slate-400">14%</span>
+                        </div>
+                        <div class="w-full h-4 bg-slate-100 rounded-full overflow-hidden">
+                            <div id="std-bar" class="h-full bg-slate-400 rounded-full transition-all duration-700" style="width: 14%"></div>
+                        </div>
+                        <p id="std-desc" class="mt-3 text-xs sm:text-sm text-slate-500">
+                            Недостатня потужність для ноутбука: батарея ледве тримає поточний рівень під час роботи.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Демонстрація в реальному житті (3 сценарії) -->
+            <div id="results" class="mb-20">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <span class="text-blue-600 font-bold text-sm uppercase tracking-wider">Наглядні результати</span>
+                    <h2 class="mt-2 text-2xl sm:text-4xl font-black text-slate-900">Один адаптер замість чотирьох блоків живлення</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+                    <!-- Сценарій 1 -->
+                    <div class="rounded-3xl bg-white border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition-shadow">
+                        <div class="h-44 bg-gradient-to-br from-blue-600 to-indigo-700 p-6 flex flex-col justify-between text-white">
+                            <span class="w-12 h-12 rounded-2xl bg-white/15 backdrop-blur-sm flex items-center justify-center text-2xl">💼</span>
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-blue-200">Робота та офіс</span>
+                                <h3 class="text-xl font-extrabold">Порядок на робочому столі</h3>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                                Забудьте про громіздкі подовжувачі. Підключіть ноутбук, робочий смартфон та бездротові навушники в одну розетку. Жодного шуму чи нагріву.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Сценарій 2 -->
+                    <div class="rounded-3xl bg-white border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition-shadow">
+                        <div class="h-44 bg-gradient-to-br from-cyan-600 to-blue-700 p-6 flex flex-col justify-between text-white">
+                            <span class="w-12 h-12 rounded-2xl bg-white/15 backdrop-blur-sm flex items-center justify-center text-2xl">✈️</span>
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-cyan-200">Подорожі та кав'ярні</span>
+                                <h3 class="text-xl font-extrabold">Поміщається навіть у кишеню</h3>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                                Вага всього 185 грамів. У потязі, готелі чи кав'ярні вам потрібна лише одна вільна розетка, щоб швидко підзарядити всі ваші гаджети за пів години.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Сценарій 3 -->
+                    <div class="rounded-3xl bg-white border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition-shadow">
+                        <div class="h-44 bg-gradient-to-br from-orange-500 to-amber-600 p-6 flex flex-col justify-between text-white">
+                            <span class="w-12 h-12 rounded-2xl bg-white/15 backdrop-blur-sm flex items-center justify-center text-2xl">🔋</span>
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-orange-100">Швидка підзарядка</span>
+                                <h3 class="text-xl font-extrabold">Зарядіть павербанк за 1.5 год</h3>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                                Потужні павербанки на 20 000–30 000 мАг зі звичайною зарядкою заряджаються всю ніч, а з VoltPulse Pro 100W — менш ніж за дві години.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Відгуки задоволених клієнтів -->
+            <div id="reviews">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+                    <div>
+                        <span class="text-blue-600 font-bold text-sm uppercase tracking-wider">Реальний досвід</span>
+                        <h2 class="mt-1 text-2xl sm:text-4xl font-black text-slate-900">Відгуки наших покупців</h2>
+                    </div>
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-white border border-slate-200 shadow-sm">
+                        <span class="text-amber-400 text-lg">★★★★★</span>
+                        <span class="font-extrabold text-slate-900">4.9 / 5</span>
+                        <span class="text-xs text-slate-500">(на основі 1 280 оцінок)</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Відгук 1 -->
+                    <div class="p-6 rounded-3xl bg-white border border-slate-200 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-11 h-11 rounded-full bg-blue-100 text-blue-700 font-extrabold flex items-center justify-center">ОК</div>
+                                    <div>
+                                        <div class="font-bold text-slate-900 text-sm">Олександр Коваленко</div>
+                                        <div class="text-xs text-slate-500">м. Київ • Підтверджена покупка</div>
+                                    </div>
+                                </div>
+                                <span class="text-amber-400 text-sm">★★★★★</span>
+                            </div>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                «Брав для MacBook Pro 14 та iPhone 15 Pro. Реально тягне обидва пристрої одночасно без просідання потужності! Дуже виручає, коли потрібно швидко зарядити ноут і павербанк. Кабель у комплекті якісний, у тканинному обплетенні.»
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-emerald-600 font-semibold">
+                            ✓ Користується 4 місяці
+                        </div>
+                    </div>
+
+                    <!-- Відгук 2 -->
+                    <div class="p-6 rounded-3xl bg-white border border-slate-200 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-11 h-11 rounded-full bg-cyan-100 text-cyan-700 font-extrabold flex items-center justify-center">МБ</div>
+                                    <div>
+                                        <div class="font-bold text-slate-900 text-sm">Марина Бондаренко</div>
+                                        <div class="text-xs text-slate-500">м. Львів • Підтверджена покупка</div>
+                                    </div>
+                                </div>
+                                <span class="text-amber-400 text-sm">★★★★★</span>
+                            </div>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                «Раніше у сумці носила три різні блоки живлення. Тепер тільки цей один компактний кубик. Samsung S24 Ultra показує "Надшвидка зарядка 2.0", заряджається з 15% до 80% десь за 25 хвилин. Не гріється і не пищить.»
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-emerald-600 font-semibold">
+                            ✓ Користується 2 місяці
+                        </div>
+                    </div>
+
+                    <!-- Відгук 3 -->
+                    <div class="p-6 rounded-3xl bg-white border border-slate-200 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-11 h-11 rounded-full bg-orange-100 text-orange-700 font-extrabold flex items-center justify-center">ДТ</div>
+                                    <div>
+                                        <div class="font-bold text-slate-900 text-sm">Дмитро Ткаченко</div>
+                                        <div class="text-xs text-slate-500">м. Дніпро • Підтверджена покупка</div>
+                                    </div>
+                                </div>
+                                <span class="text-amber-400 text-sm">★★★★★</span>
+                            </div>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                «Замовив увечері, наступного дня вже забрав на Новій Пошті. Перевірив тестером — чесні 100 Ват на першому порту тримає стабільно. За свої гроші зі знижкою це просто топ серед GaN-зарядок.»
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-emerald-600 font-semibold">
+                            ✓ Користується 6 місяців
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 5. НИЖНІЙ БЛОК ІЗ ДУБЛЮЮЧОЮ КНОПКОЮ ЗАМОВЛЕННЯ ТА ФУТЕР               -->
+    <!-- ===================================================================== -->
+    <section class="relative overflow-hidden bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 text-white py-16 sm:py-24">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(56,189,248,0.15),transparent_50%)]"></div>
+        
+        <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <span class="inline-block px-4 py-1.5 rounded-full bg-orange-500/20 border border-orange-400/40 text-orange-300 text-xs sm:text-sm font-bold uppercase tracking-wider mb-4">
+                Спеціальна пропозиція дійсна до кінця дня
+            </span>
+
+            <h2 class="text-3xl sm:text-5xl font-black tracking-tight leading-tight">
+                Замовляйте <span class="text-cyan-400">VoltPulse Pro 100W</span> зараз та забудьте про розряджені гаджети!
+            </h2>
+
+            <p class="mt-4 text-slate-300 text-base sm:text-lg max-w-2xl mx-auto">
+                У комплекті: GaN-адаптер VoltPulse Pro 100W, посилений кабель USB-C на USB-C (100W, 1.5 м), інструкція українською та гарантійний талон на 24 місяці.
+            </p>
+
+            <!-- Блок акційної ціни та ДУБЛЮЮЧА ВЕЛИКА КНОПКА ЗАМОВЛЕННЯ -->
+            <div class="mt-8 p-6 sm:p-8 rounded-3xl bg-white/5 border border-white/15 backdrop-blur-md max-w-2xl mx-auto">
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-8 mb-6">
+                    <div>
+                        <span class="block text-xs uppercase tracking-wider text-slate-400">Звичайна ціна</span>
+                        <span class="text-xl sm:text-2xl text-slate-400 line-through font-semibold">1 999 грн</span>
+                    </div>
+                    <div class="hidden sm:block w-px h-10 bg-white/15"></div>
+                    <div>
+                        <span class="block text-xs uppercase tracking-wider text-emerald-400 font-bold">Ціна зі знижкою -25%</span>
+                        <span class="text-4xl sm:text-5xl font-black text-white">1 499 <span class="text-xl text-cyan-400">грн</span></span>
+                    </div>
+                </div>
+
+                <!-- Дублююча кнопка покупки -->
+                <button onclick="openModal('order')" class="w-full group inline-flex items-center justify-center gap-3 px-8 py-5 rounded-2xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-black text-lg sm:text-2xl shadow-2xl shadow-orange-500/35 hover:shadow-orange-500/55 transition-all duration-200 hover:-translate-y-0.5 active:scale-95">
+                    <svg class="w-7 h-7 transition-transform group-hover:scale-110" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                    </svg>
+                    <span>Оформити замовлення зі знижкою</span>
+                </button>
+
+                <p class="mt-4 text-xs text-slate-400">
+                    Без передоплати • Оплата після огляду у відділенні Нової Пошти або Укрпошти
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer class="bg-slate-950 text-slate-400 py-10 border-t border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center text-white font-bold">⚡</div>
+                <span class="text-white font-extrabold text-lg">VoltPulse Ukraine</span>
+            </div>
+            <div class="text-center sm:text-left text-xs sm:text-sm">
+                <p>ФОП Мельник А.В. • ЄДРПОУ 3482910452 • Офіційний дистриб'ютор в Україні</p>
+                <p class="mt-1 text-slate-500">© 2026 VoltPulse. Усі права захищено.</p>
+            </div>
+            <div class="text-center sm:text-right">
+                <a href="tel:+380671234567" class="text-white font-bold hover:text-cyan-400 transition-colors">+38 (067) 123-45-67</a>
+                <p class="text-xs text-slate-500 mt-0.5">support@voltpulse.ua</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- МОДАЛЬНЕ ВІКНО ОФОРМЛЕННЯ ЗАМОВЛЕННЯ / ЗВОРОТНОГО ДЗВІНКА             -->
+    <!-- ===================================================================== -->
+    <div id="orderModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/75 backdrop-blur-sm">
+        <div class="relative w-full max-w-md rounded-3xl bg-white p-6 sm:p-8 shadow-2xl border border-slate-200">
+            <!-- Кнопка закриття -->
+            <button onclick="closeModal('orderModal')" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition-colors">
+                ✕
+            </button>
+
+            <div id="modalFormContent">
+                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-100 text-orange-700 text-xs font-bold mb-3">
+                    🔥 Знижка 25% активована
+                </div>
+                <h3 id="modalTitle" class="text-2xl font-black text-slate-900">Швидке замовлення</h3>
+                <p id="modalSubtitle" class="mt-1 text-sm text-slate-600">
+                    VoltPulse Pro 100W + кабель 100W у подарунок за <strong class="text-slate-900">1 499 грн</strong>. Менеджер зв'яжеться з вами за 5 хвилин.
+                </p>
+
+                <form onsubmit="handleOrderSubmit(event)" class="mt-6 space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Ваше ім'я</label>
+                        <input type="text" id="clientName" required placeholder="Наприклад: Олександр" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 outline-none text-slate-900 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Номер телефону</label>
+                        <input type="tel" id="clientPhone" required placeholder="+38 (0__) ___-__-__" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 outline-none text-slate-900 text-sm">
+                    </div>
+                    <div id="quantityField">
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Кількість</label>
+                        <select id="orderQty" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 outline-none text-slate-900 text-sm bg-white">
+                            <option value="1">1 шт. — 1 499 грн</option>
+                            <option value="2">2 шт. — 2 848 грн (додаткова знижка -150 грн)</option>
+                            <option value="3">3 шт. — 4 197 грн (безкоштовна доставка)</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="w-full py-4 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-extrabold text-base shadow-lg shadow-orange-500/30 transition-all active:scale-95">
+                        Підтвердити замовлення
+                    </button>
+                </form>
+            </div>
+
+            <!-- Повідомлення після успішного відправлення -->
+            <div id="modalSuccessContent" class="hidden text-center py-4">
+                <div class="w-16 h-16 mx-auto rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl mb-4">
+                    ✓
+                </div>
+                <h3 class="text-2xl font-black text-slate-900">Дякуємо за заявку!</h3>
+                <p id="successText" class="mt-2 text-sm text-slate-600 leading-relaxed">
+                    Ваше замовлення прийнято в обробку. Очікуйте дзвінок менеджера протягом кількох хвилин для підтвердження адреси доставки.
+                </p>
+                <button onclick="closeModal('orderModal')" class="mt-6 w-full py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition-colors">
+                    Повернутися на сайт
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- МОДАЛЬНЕ ВІКНО ПЕРЕГЛЯДУ СЕРТИФІКАТІВ                                 -->
+    <!-- ===================================================================== -->
+    <div id="certModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/75 backdrop-blur-sm">
+        <div class="relative w-full max-w-md rounded-3xl bg-white p-6 sm:p-8 shadow-2xl border border-slate-200">
+            <button onclick="closeModal('certModal')" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition-colors">
+                ✕
+            </button>
+            <div class="w-12 h-12 rounded-2xl bg-blue-100 text-blue-700 flex items-center justify-center mb-4">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <h3 id="certTitle" class="text-xl font-black text-slate-900">Сертифікат якості</h3>
+            <p id="certDescription" class="mt-3 text-sm text-slate-600 leading-relaxed"></p>
+            <div class="mt-5 p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-500">
+                Реєстраційний номер протоколу випробувань: <strong>VP-GAN100-2026/UA</strong>
+            </div>
+            <button onclick="closeModal('certModal')" class="mt-6 w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm transition-colors">
+                Зрозуміло
+            </button>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT ЛОГІКА (Модальні вікна, симулятор зарядки, форми)          -->
+    <!-- ===================================================================== -->
+    <script>
+        // Дані для інтерактивного симулятора швидкості заряджання (за 30 хв)
+        const deviceStats = {
+            laptop: {
+                vpPercent: '68%',
+                vpWidth: '68%',
+                vpDesc: 'Повна потужність 100W PD: 68% заряду батареї MacBook або ультрабука всього за 30 хвилин без нагріву.',
+                stdPercent: '14%',
+                stdWidth: '14%',
+                stdDesc: 'Недостатня потужність 20W: батарея ноутбука ледве тримає поточний рівень під час роботи.'
+            },
+            phone: {
+                vpPercent: '79%',
+                vpWidth: '79%',
+                vpDesc: 'Миттєва зарядка за протоколами PD 3.1 / PPS: з 0% до 79% за пів години з контролем температури.',
+                stdPercent: '32%',
+                stdWidth: '32%',
+                stdDesc: 'Повільна зарядка без інтелектуального розподілу струму: менше третини заряду за той самий час.'
+            },
+            combo: {
+                vpPercent: '65W + 20W + 15W',
+                vpWidth: '95%',
+                vpDesc: 'Одночасна зарядка 3 гаджетів: ноутбук отримує 65W, смартфон — 20W швидкої зарядки, навушники — 15W.',
+                stdPercent: '1 порт',
+                stdWidth: '20%',
+                stdDesc: 'Звичайний адаптер має лише один роз’єм і не здатен одночасно живити ноутбук та телефон.'
+            }
+        };
+
+        // Перемикання сценаріїв у симуляторі
+        function selectDevice(type) {
+            const data = deviceStats[type];
+            if (!data) return;
+
+            document.getElementById('vp-percent').textContent = data.vpPercent;
+            document.getElementById('vp-bar').style.width = data.vpWidth;
+            document.getElementById('vp-desc').textContent = data.vpDesc;
+
+            document.getElementById('std-percent').textContent = data.stdPercent;
+            document.getElementById('std-bar').style.width = data.stdWidth;
+            document.getElementById('std-desc').textContent = data.stdDesc;
+
+            // Оновлення активного стилю кнопок
+            document.querySelectorAll('.device-btn').forEach(btn => {
+                btn.classList.remove('bg-blue-600', 'text-white', 'shadow-md', 'shadow-blue-600/25');
+                btn.classList.add('bg-slate-100', 'text-slate-700');
+            });
+
+            const activeBtn = document.getElementById('btn-' + type);
+            activeBtn.classList.remove('bg-slate-100', 'text-slate-700');
+            activeBtn.classList.add('bg-blue-600', 'text-white', 'shadow-md', 'shadow-blue-600/25');
+        }
+
+        // Відкриття модального вікна замовлення або зворотного дзвінка
+        function openModal(mode) {
+            const modal = document.getElementById('orderModal');
+            const title = document.getElementById('modalTitle');
+            const subtitle = document.getElementById('modalSubtitle');
+            const qtyField = document.getElementById('quantityField');
+
+            document.getElementById('modalFormContent').classList.remove('hidden');
+            document.getElementById('modalSuccessContent').classList.add('hidden');
+
+            if (mode === 'callback') {
+                title.textContent = 'Замовити зворотний дзвінок';
+                subtitle.textContent = 'Залиште номер телефону — наш спеціаліст проконсультує щодо сумісності з вашими пристроями.';
+                qtyField.classList.add('hidden');
+            } else {
+                title.textContent = 'Швидке замовлення';
+                subtitle.innerHTML = 'VoltPulse Pro 100W + кабель 100W у подарунок за <strong class="text-slate-900">1 499 грн</strong>.';
+                qtyField.classList.remove('hidden');
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        // Відкриття модального вікна сертифіката
+        function openCertificate(title, description) {
+            document.getElementById('certTitle').textContent = title;
+            document.getElementById('certDescription').textContent = description;
+            const modal = document.getElementById('certModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        // Закриття модальних вікон
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Обробка відправки форми
+        function handleOrderSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('clientName').value.trim();
+            const phone = document.getElementById('clientPhone').value.trim();
+
+            document.getElementById('successText').textContent =
+                `Дякуємо, ${name}! Вашу заявку за номером ${phone} прийнято. Менеджер зателефонує вам протягом 5 хвилин.`;
+
+            document.getElementById('modalFormContent').classList.add('hidden');
+            document.getElementById('modalSuccessContent').classList.remove('hidden');
+        }
+
+        // Закриття модальних вікон при кліку на затемнений фон
+        window.addEventListener('click', function (e) {
+            if (e.target.id === 'orderModal') closeModal('orderModal');
+            if (e.target.id === 'certModal') closeModal('certModal');
+        });
+    </script>
+</body>
+</html>
